@@ -116,6 +116,7 @@ public class AntyBot {
             return "msg-ban";
         }
 
+        if (nick.matches("^(?=.*[0-9])[A-Z0-9]{10,16}$")) { blocked++; return "msg-nick"; }
         if (!nickPattern.matcher(nick).matches()) { blocked++; return "msg-nick"; }
 
         long online = proxy.getAllPlayers().stream()
